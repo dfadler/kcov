@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(gh pr create --repo SimonKagstrom/kcov*)",
+      "Bash(gh pr create --repo=SimonKagstrom/kcov*)",
+      "Bash(gh issue create --repo SimonKagstrom/kcov*)",
+      "Bash(gh issue create --repo=SimonKagstrom/kcov*)",
+      "Bash(git push upstream*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/remote-guard.sh",
+            "statusMessage": "Remote guard (denies upstream, warns on non-owned remotes)...",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
