@@ -460,7 +460,8 @@ private:
 			else
 			{
 				size_t sz;
-				uint8_t *p = (uint8_t *) read_file(&sz, "%s", cur.c_str());
+				// Only the start is needed to recognise a script; the directory may hold large binaries
+				uint8_t *p = (uint8_t *) peek_file(&sz, "%s", cur.c_str());
 
 				if (p)
 				{
